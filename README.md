@@ -19,34 +19,37 @@ The study evaluates public speech deepfake detectors on Vietnamese speech from t
 **This repository contains no audio.** SEA-Spoof is gated and licensed for non-commercial academic research only;
 request access on its Hugging Face page and download it yourself (notebook 01).
 
-## Repository layout
+All files are in this one folder. The tables below group them by type.
 
-```
-notebooks/   Google Colab notebooks, run in order (explanations inside are in Vietnamese)
-src/         The helper code used by the notebooks (also embedded in them), plus one stand-alone script
-lists/       Utterance lists for every evaluation and adaptation set (paths only)
-scores/      Per-utterance detector scores (higher = more likely genuine)
-results/     Tables produced by the notebooks
-```
+## Notebooks (Google Colab, run in order; explanations inside are in Vietnamese)
 
-### Notebooks
-
-| Notebook | What it does | GPU | Paper |
+| File | What it does | GPU | Paper |
 | --- | --- | --- | --- |
-| `01_download_sea_spoof_vi` | Downloads only the Vietnamese part of SEA-Spoof (81,020 utterances) | no | Table 1 |
-| `02_rq1_zero_shot` | Scores the full evaluation split with the three detectors | yes | Table 2 |
-| `03_rq3_codecs` | Builds the 3,600-utterance subset, applies the four codecs, scores them | yes | Tables 5-6 |
-| `04_rq2_adaptation` | Extracts MMS-300M embeddings (4 s) for clean and coded audio, retrains the final layer | yes | Tables 3-4 |
-| `05_review_analyses` | Data audit, cross-fitted thresholds, paired bootstrap, score shifts, metadata baseline | no | Tables 4-6, Sect. 3, 5.4 |
-| `06_silence_trimming` | Trims leading/trailing silence and repeats RQ1/RQ2; sentence- and speaker-disjoint tests | yes | Tables 8-9 |
-| `07_corpus_and_detector_checks` | Leave-one-genuine-corpus-out, five disjoint adaptation sets, XLS-R-1B for RQ2 | yes | Tables 3, 4, 9, 10 |
+| `01_download_sea_spoof_vi.ipynb` | Downloads only the Vietnamese part of SEA-Spoof (81,020 utterances) | no | Table 1 |
+| `02_rq1_zero_shot.ipynb` | Scores the full evaluation split with the three detectors | yes | Table 2 |
+| `03_rq3_codecs.ipynb` | Builds the 3,600-utterance subset, applies the four codecs, scores them | yes | Tables 5-6 |
+| `04_rq2_adaptation.ipynb` | Extracts MMS-300M embeddings (first 4 s; shorter utterances are repeated) for clean and coded audio, retrains the final layer | yes | Tables 3-4 |
+| `05_review_analyses.ipynb` | Data audit, cross-fitted thresholds, paired bootstrap, score shifts, metadata baseline | no | Tables 4-6, Sect. 3, 5.4 |
+| `06_silence_trimming.ipynb` | Trims leading/trailing silence and repeats RQ1/RQ2; sentence- and speaker-disjoint tests | yes | Tables 8-9 |
+| `07_corpus_and_detector_checks.ipynb` | Leave-one-genuine-corpus-out, five disjoint adaptation sets, XLS-R-1B for RQ2 | yes | Tables 3, 4, 9, 10 |
 
 The notebooks were run on Google Colab (T4 GPU). They read and write intermediate files in a Google Drive folder
 `voice_deepfake_results/` and need a Hugging Face token stored as the Colab secret `HF_TOKEN`
 (never paste the token into a notebook). AntiDeepfake needs `fairseq==0.12.2`, which does not install on
 Python >= 3.12, so the notebooks create a separate Python 3.10 environment with `uv`; the details are in notebook 02.
 
-### Lists (`lists/`)
+## Code
+
+| File | Content |
+| --- | --- |
+| `seaspoof_vi.py` | Reads only the Vietnamese rows of the SEA-Spoof parquet files and exports audio |
+| `score_antideepfake.py`, `extract_antideepfake.py` | AntiDeepfake scoring and embedding extraction |
+| `codec_fast.py` | Fast channel simulation with FFmpeg (G.711, AMR-NB, Opus, MP3) |
+| `metrics.py`, `probe.py` | EER with bootstrap intervals; retraining of the final layer |
+| `analysis05.py`, `analysis06.py`, `analysis07.py` | Analysis helpers of notebooks 05-07 (also embedded in the notebooks) |
+| `codec_by_genuine_source.py` | Stand-alone script, see "Reproducing a table without audio" |
+
+## Utterance lists
 
 | File | Content |
 | --- | --- |
@@ -59,23 +62,33 @@ Python >= 3.12, so the notebooks create a separate Python 3.10 environment with 
 (`vits`, `edge_tts`, `f5-tts`, `chatgpt_tts`, `heygen`, `minimax`; ElevenLabs ids end in `_online`);
 genuine utterances are from VIVOS or Common Voice (`common_voice_vi_*`).
 
-### Scores (`scores/`)
+## Detector scores (higher = more likely genuine)
 
-| Folder | Content |
+| Files | Content |
 | --- | --- |
-| `zero_shot_full_eval/` | Whole-utterance scores of the three detectors on `eval_full.csv` |
-| `codec_subset/` | Scores on `eval_subset_3600.csv` after G.711, AMR-NB, Opus and MP3 coding |
-| `trimmed_subset/` | Scores on the subset before (`orig`) and after (`trim`) silence trimming |
+| `scores_aasist.csv`, `scores_adf_mms300m.csv`, `scores_adf_xlsr1b.csv` | Whole-utterance scores on `eval_full.csv` (clean audio) |
+| `scores_<detector>_<codec>.csv` (`g711`, `amrnb`, `opus`, `mp3`) | Scores on `eval_subset_3600.csv` after coding |
+| `scores_<detector>_orig.csv`, `scores_<detector>_trim.csv` | Scores on the subset before and after silence trimming |
 
 Scores are the bona fide logit (AASIST) or the difference between the bona fide and spoof logits (ADF).
 
-### Reproducing a table without audio
+## Result tables
+
+| Files | Produced by | Content |
+| --- | --- | --- |
+| `rq1_zero_shot_eer.csv`, `rq3_codec_eer.csv`, `rq2_eer.csv`, `rq2_leave_one_generator_out.csv` | notebooks 02-04 | Main RQ1-RQ3 results |
+| `A_*.csv` to `F_*.csv`, `D_score_distributions.png` | notebook 05 | Data audit, cross-fitted thresholds, paired tests, score shifts, metadata baseline |
+| `8a_*.csv`, `8b_*.csv`, `8c_*.csv`, `text_overlap_recheck.csv`, `trim_log.csv` | notebook 06 | Silence trimming, sentence and speaker checks |
+| `2a_*.csv`, `2b_*.csv`, `2c_*.csv`, `4_*.csv`, `7a_*.csv`, `7b_*.csv` | notebook 07 | Genuine-corpus hold-out, codec augmentation by source, independent sets, XLS-R-1B |
+| `fa_by_source.csv`, `delta_by_source.csv` | `codec_by_genuine_source.py` | False alarms and EER changes under codecs, by genuine source |
+
+## Reproducing a table without audio
 
 The per-genuine-source codec analysis (Tables 5-7) can be recomputed from the released scores alone:
 
 ```bash
 pip install numpy pandas scipy scikit-learn
-python src/codec_by_genuine_source.py
+python codec_by_genuine_source.py
 ```
 
 All other tables need the audio, i.e. running the notebooks.

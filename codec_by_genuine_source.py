@@ -1,8 +1,8 @@
 """Reproduce the per-genuine-source codec analysis (paper Tables 5-7) from the released scores alone.
 
-Usage (from the repository root):
-    python src/codec_by_genuine_source.py
-Writes results/codec_by_genuine_source/{fa_by_source,delta_by_source}.csv
+Usage (from the repository folder; all files sit in one folder):
+    python codec_by_genuine_source.py
+Writes fa_by_source.csv and delta_by_source.csv next to the script (overwriting the released copies).
 """
 import os
 import sys
@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
 exec(open(os.path.join(HERE, "analysis05.py")).read())  # eer, thr_eer, thr_fa, strat_folds, paired_delta
 
 DETS = ["aasist", "adf_mms300m", "adf_xlsr1b"]
@@ -19,13 +18,12 @@ CONDS = ["g711", "amrnb", "opus", "mp3"]
 
 
 def main():
-    sub = pd.read_csv(os.path.join(ROOT, "lists", "eval_subset_3600.csv"))
+    sub = pd.read_csv(os.path.join(HERE, "eval_subset_3600.csv"))
     y = (sub["label"] == "bonafide").astype(int).to_numpy()
     S = {}
     for d in DETS:
         for c in ["clean"] + CONDS:
-            f = (os.path.join(ROOT, "scores", "zero_shot_full_eval", f"scores_{d}.csv") if c == "clean"
-                 else os.path.join(ROOT, "scores", "codec_subset", f"scores_{d}_{c}.csv"))
+            f = os.path.join(HERE, f"scores_{d}.csv" if c == "clean" else f"scores_{d}_{c}.csv")
             m = sub.merge(pd.read_csv(f), on="path", how="left")
             assert m["score"].notna().all(), f"missing scores for {d}/{c}"
             S[d, c] = m["score"].to_numpy()
@@ -44,8 +42,7 @@ def main():
                 for s in ["CommonVoice", "VIVOS"]:
                     r["FA_" + s] = 100 * rej[(sub["genuine_source"] == s).to_numpy()].mean()
                 rows.append(r)
-    out = os.path.join(ROOT, "results", "codec_by_genuine_source")
-    os.makedirs(out, exist_ok=True)
+    out = HERE
     pd.DataFrame(rows).to_csv(os.path.join(out, "fa_by_source.csv"), index=False)
 
     rows = []
