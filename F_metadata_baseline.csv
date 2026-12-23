@@ -1,0 +1,17 @@
+training,generator,EER_%
+free_only,All,27.342857142857145
+free_only,ChatGPT-TTS,17.36666666666667
+free_only,Edge-TTS,1.833333333333334
+free_only,ElevenLabs,12.8
+free_only,F5-TTS,6.83333333333333
+free_only,HeyGen,49.06666666666666
+free_only,MiniMax,62.93333333333333
+free_only,VITS,6.6000000000000005
+all_seven,All,4.838095238095237
+all_seven,ChatGPT-TTS,4.7
+all_seven,Edge-TTS,1.3000000000000025
+all_seven,ElevenLabs,4.266666666666668
+all_seven,F5-TTS,7.3
+all_seven,HeyGen,1.9333333333333362
+all_seven,MiniMax,1.233333333333332
+all_seven,VITS,7.666666666666666

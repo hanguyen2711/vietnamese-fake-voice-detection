@@ -1,0 +1,17 @@
+training,generator,mean,std,min,max
+all_seven,All,0.41,0.08,0.33,0.55
+all_seven,ChatGPT-TTS,0.01,0.01,0.0,0.03
+all_seven,Edge-TTS,0.29,0.05,0.23,0.37
+all_seven,ElevenLabs,0.75,0.13,0.63,0.93
+all_seven,F5-TTS,0.39,0.16,0.27,0.67
+all_seven,HeyGen,0.33,0.15,0.13,0.53
+all_seven,MiniMax,0.07,0.02,0.03,0.1
+all_seven,VITS,0.31,0.23,0.1,0.67
+free_only,All,0.74,0.07,0.68,0.83
+free_only,ChatGPT-TTS,0.05,0.04,0.0,0.1
+free_only,Edge-TTS,0.32,0.04,0.27,0.37
+free_only,ElevenLabs,1.46,0.43,1.07,2.07
+free_only,F5-TTS,0.43,0.19,0.17,0.63
+free_only,HeyGen,0.49,0.11,0.37,0.6
+free_only,MiniMax,0.3,0.17,0.13,0.57
+free_only,VITS,0.36,0.16,0.17,0.6

@@ -1,0 +1,5 @@
+split,label,n,text_seen_in_train_%
+evaluation,bonafide,3500,78.08571428571427
+evaluation,spoof,6557,81.83620558182095
+validation,bonafide,3500,77.91428571428571
+validation,spoof,6558,84.70570295821896

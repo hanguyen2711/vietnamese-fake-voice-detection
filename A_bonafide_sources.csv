@@ -1,0 +1,7 @@
+split,source_dataset,n
+evaluation,common_voice,1750
+evaluation,vivos,1750
+train,common_voice,9884
+train,vivos,8920
+validation,common_voice,1750
+validation,vivos,1750
