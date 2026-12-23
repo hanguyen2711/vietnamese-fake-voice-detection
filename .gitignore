@@ -1,0 +1,9 @@
+# never commit audio, features or secrets
+*.flac
+*.wav
+*.mp3
+*.npz
+*.tar
+.env
+__pycache__/
+.ipynb_checkpoints/
