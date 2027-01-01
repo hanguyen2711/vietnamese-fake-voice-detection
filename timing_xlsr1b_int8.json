@@ -1,0 +1,19 @@
+[
+ {
+  "detector": "xlsr_1b",
+  "device": "CPU",
+  "mode": "int8",
+  "ms": 4215.037476500015,
+  "ms_min": 3922.4077789999683,
+  "ms_max": 5331.634896999958,
+  "runs": 10,
+  "size_MB": 974.1141405105591,
+  "path_diff": 2.1150015072635142e-06,
+  "emb_cosine": 0.9793685674667358,
+  "params_M": 965.517314,
+  "real_time_factor": 1.0537593691250038,
+  "threads": 1,
+  "cores": 2,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz"
+ }
+]

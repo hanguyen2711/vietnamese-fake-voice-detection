@@ -7,14 +7,20 @@ Code, evaluation lists and detector scores for the paper
 > University of Economics Ho Chi Minh City (UEH), Ho Chi Minh City, Vietnam.
 
 The study evaluates public speech deepfake detectors on Vietnamese speech from the
-[SEA-Spoof](https://huggingface.co/datasets/Jack-ppkdczgx/SEA-Spoof) benchmark. It proposes no new model.
+[SEA-Spoof](https://huggingface.co/datasets/Jack-ppkdczgx/SEA-Spoof) benchmark, and proposes an
+expandable expert head (EEH) for updating a detector as new speech generators appear.
 
 | Question | Content |
 | --- | --- |
 | RQ1 | Zero-shot detection with AASIST, AntiDeepfake (ADF) MMS-300M and ADF XLS-R-1B, per generator |
 | RQ2 | Retraining only the final layer on Vietnamese data; free generators -> unseen commercial ones; codec augmentation |
 | RQ3 | Simulated telephone and messaging codecs (G.711, AMR-NB, Opus, MP3): EER and false alarms / misses at fixed thresholds |
+| RQ4 | Generators arriving one at a time: transfer learning, replay, EWC and the proposed EEH, with an ablation of EEH and seven arrival orders |
+| RQ5 | False alarms on genuine speech from 63 provinces; adding regional speech to the adaptation data |
+| RQ6 | Model size and speed on GPU and CPU, with 32-bit and 8-bit weights |
 | Checks | Silence shortcut, silence trimming, sentence and speaker overlap, leave-one-genuine-corpus-out, second detector |
+
+The study also uses the test split of [ViMD](https://huggingface.co/datasets/nguyendv02/ViMD_Dataset) (CC BY-NC-ND 4.0; genuine speech from 63 provinces) for a regional test; notebook 08 downloads it.
 
 **This repository contains no audio.** SEA-Spoof is gated and licensed for non-commercial academic research only;
 request access on its Hugging Face page and download it yourself (notebook 01).
@@ -26,12 +32,16 @@ All files are in this one folder. The tables below group them by type.
 | File | What it does | GPU | Paper |
 | --- | --- | --- | --- |
 | `01_download_sea_spoof_vi.ipynb` | Downloads only the Vietnamese part of SEA-Spoof (81,020 utterances) | no | Table 1 |
-| `02_rq1_zero_shot.ipynb` | Scores the full evaluation split with the three detectors | yes | Table 2 |
-| `03_rq3_codecs.ipynb` | Builds the 3,600-utterance subset, applies the four codecs, scores them | yes | Tables 5-6 |
-| `04_rq2_adaptation.ipynb` | Extracts MMS-300M embeddings (first 4 s; shorter utterances are repeated) for clean and coded audio, retrains the final layer | yes | Tables 3-4 |
-| `05_review_analyses.ipynb` | Data audit, cross-fitted thresholds, paired bootstrap, score shifts, metadata baseline | no | Tables 4-6, Sect. 3, 5.4 |
-| `06_silence_trimming.ipynb` | Trims leading/trailing silence and repeats RQ1/RQ2; sentence- and speaker-disjoint tests | yes | Tables 8-9 |
-| `07_corpus_and_detector_checks.ipynb` | Leave-one-genuine-corpus-out, five disjoint adaptation sets, XLS-R-1B for RQ2 | yes | Tables 3, 4, 9, 10 |
+| `02_rq1_zero_shot.ipynb` | Scores the full evaluation split with the three detectors | yes | Table 3 |
+| `03_rq3_codecs.ipynb` | Builds the 3,600-utterance subset, applies the four codecs, scores them | yes | Tables 6-7 |
+| `04_rq2_adaptation.ipynb` | Extracts MMS-300M embeddings (first 4 s; shorter utterances are repeated) for clean and coded audio, retrains the final layer | yes | Tables 4-5 |
+| `05_review_analyses.ipynb` | Data audit, cross-fitted thresholds, paired bootstrap, score shifts, metadata baseline | no | Tables 5-7, Sect. 3, 5.7 |
+| `06_silence_trimming.ipynb` | Trims leading/trailing silence and repeats RQ1/RQ2; sentence- and speaker-disjoint tests | yes | Tables 17-18 |
+| `07_corpus_and_detector_checks.ipynb` | Leave-one-genuine-corpus-out, five disjoint adaptation sets, XLS-R-1B for RQ2 | yes | Tables 4, 5, 18, 19 |
+| `08_chuyen_giao_lien_tuc_vung_mien.ipynb` | Transfer learning for all three detectors (incl. AASIST), continual learning with the proposed expandable expert head, ViMD regional test, timing | yes | Tables 4, 9, 12, 20-24, 26 (timing superseded by notebook 10) |
+| `08b_kiem_tra_vung_mien.ipynb` | Per-recording check of the ViMD regional result (province, recording format, silence) | no | Tables 13, 27, Fig. 3 |
+| `09_mo_rong_du_lieu_vung_mien.ipynb` | Adds ViMD genuine speech of training provinces to adaptation, tests on unseen provinces (5 province-disjoint folds × 3), with size-matched own/other-region and recording-format controls and a learning curve | no | Tables 14-15, Fig. 4 |
+| `10_ablation_va_toc_do.ipynb` | Ablation of EEH (depth, combination, z-score), seven arrival orders; speed of all three detectors on GPU and CPU; 8-bit weights and their accuracy | yes | Tables 10, 11, 16 |
 
 The notebooks were run on Google Colab (T4 GPU). They read and write intermediate files in a Google Drive folder
 `voice_deepfake_results/` and need a Hugging Face token stored as the Colab secret `HF_TOKEN`
@@ -48,6 +58,12 @@ Python >= 3.12, so the notebooks create a separate Python 3.10 environment with 
 | `metrics.py`, `probe.py` | EER with bootstrap intervals; retraining of the final layer |
 | `analysis05.py`, `analysis06.py`, `analysis07.py` | Analysis helpers of notebooks 05-07 (also embedded in the notebooks) |
 | `codec_by_genuine_source.py` | Stand-alone script, see "Reproducing a table without audio" |
+| `cl08.py` | Continual learning on frozen embeddings: task stream, TL-once/TL-seq, replay, EWC, proposed expandable expert head (EEH), metrics |
+| `util08.py` | AASIST embeddings, ViMD preparation, false alarms by region, timing helpers |
+| `time_antideepfake.py` | Times one forward pass of an AntiDeepfake detector (GPU/CPU) |
+| `reg09.py` | Province-disjoint regional adaptation experiment: folds, heads, controls, summaries and tests |
+| `abl10.py` | Ablation of EEH and arrival-order experiment |
+| `time10.py` | Speed, size and embeddings of an AntiDeepfake detector in 32-bit or 8-bit; replaces `time_antideepfake.py`, whose 8-bit mode fails with fairseq |
 
 ## Utterance lists
 
@@ -81,10 +97,24 @@ Scores are the bona fide logit (AASIST) or the difference between the bona fide 
 | `8a_*.csv`, `8b_*.csv`, `8c_*.csv`, `text_overlap_recheck.csv`, `trim_log.csv` | notebook 06 | Silence trimming, sentence and speaker checks |
 | `2a_*.csv`, `2b_*.csv`, `2c_*.csv`, `4_*.csv`, `7a_*.csv`, `7b_*.csv` | notebook 07 | Genuine-corpus hold-out, codec augmentation by source, independent sets, XLS-R-1B |
 | `fa_by_source.csv`, `delta_by_source.csv` | `codec_by_genuine_source.py` | False alarms and EER changes under codecs, by genuine source |
+| `A_transfer_3models.csv` | notebook 08 | Transfer learning for AASIST, MMS-300M, XLS-R-1B (original and trimmed audio) |
+| `B_cl_long.csv`, `B_cl_summary.csv`, `B_cl_summary_by_seed.csv`, `B_ewc_lambda.json` | notebook 08 | Continual learning: EER after every task, summaries, chosen EWC strength |
+| `C_region_false_alarms.csv`, `C_region_tests.csv`, `vimd_meta.csv` | notebook 08 | False alarms on ViMD genuine speech by region (metadata only, no audio) |
+| `C_vimd_per_utterance.csv` | notebook 08b | Per-recording scores and signal statistics of the ViMD test split |
+| `D_timing.csv`, `timing_aasist.json`, `timing_mms300m.json` | notebook 08 | Model size and time per 4-second input |
+| `E_scores_{aasist,mms300m,xlsr1b}.csv.gz`, `E_models_*.csv` | notebook 09 | Out-of-fold ViMD scores with per-layer thresholds; SEA-Spoof EER of every trained layer |
+| `E_fa_summary_1fa.csv`, `E_fa_summary_eer.csv`, `E_same_vs_other.csv`, `E_tests.csv`, `E_models_summary.csv` | notebook 09 | Regional adaptation summaries and McNemar / chi-square tests |
+| `A_design_*.csv`, `A_order_*.csv`, `A_long_*.csv`, `A_check_nb08.csv` | notebook 10 | EEH variants by seed, seven arrival orders, EER after every task, check against notebook 08 |
+| `A_expert_scores_*.npz`, `eval_list.csv`, `vimd_list.csv` | notebook 10 | Raw score of every expert on the evaluation subset and on ViMD, in the row order of the two lists |
+| `B_timing.csv`, `timing_*_fp32.json`, `timing_*_int8.json` | notebook 10 | Model size and time per 4-second input (the numbers in the paper) |
+| `C_int8_accuracy.csv`, `C_int8_scores.csv` | notebook 10 | 32-bit against 8-bit scores on 420 utterances |
+
+`E_fa_summary_eer.csv` holds the regional results at the EER-point threshold, and the `lc_*` rows of `E_fa_summary_1fa.csv`
+the numbers behind the learning-curve figure; the paper refers to both.
 
 ## Reproducing a table without audio
 
-The per-genuine-source codec analysis (Tables 5-7) can be recomputed from the released scores alone:
+The per-genuine-source codec analysis (Tables 6-8) can be recomputed from the released scores alone:
 
 ```bash
 pip install numpy pandas scipy scikit-learn

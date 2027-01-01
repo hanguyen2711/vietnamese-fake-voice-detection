@@ -1,0 +1,18 @@
+[
+ {
+  "device": "GPU (T4)",
+  "ms": 75.76057149981352,
+  "detector": "mms_300m",
+  "params_M": 317.392642,
+  "size_MB_fp32": 1210.7568435668945,
+  "real_time_factor": 0.01894014287495338
+ },
+ {
+  "device": "CPU (2 cores)",
+  "ms": 1992.5175200000922,
+  "detector": "mms_300m",
+  "params_M": 317.392642,
+  "size_MB_fp32": 1210.7568435668945,
+  "real_time_factor": 0.49812938000002305
+ }
+]

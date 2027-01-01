@@ -1,0 +1,19 @@
+[
+ {
+  "detector": "mms_300m",
+  "device": "CPU",
+  "mode": "int8",
+  "ms": 1786.0206485000276,
+  "ms_min": 1704.9299799999744,
+  "ms_max": 2421.1343680000255,
+  "runs": 10,
+  "size_MB": 340.65068435668945,
+  "path_diff": 4.542064289125847e-06,
+  "emb_cosine": 0.9483039379119873,
+  "params_M": 317.392642,
+  "real_time_factor": 0.4465051621250069,
+  "threads": 1,
+  "cores": 2,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz"
+ }
+]

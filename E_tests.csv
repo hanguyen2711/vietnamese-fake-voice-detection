@@ -1,0 +1,70 @@
+detector,head,seed,test,p,fixed,broken
+aasist,all,0,chi2_regions,0.26693435822778505,,
+aasist,all,1,chi2_regions,0.26693435822778505,,
+aasist,all,2,chi2_regions,0.26693435822778505,,
+aasist,all_block,0,chi2_regions,0.000594515937413389,,
+aasist,all_block,1,chi2_regions,0.000594515937413389,,
+aasist,all_block,2,chi2_regions,0.0011528108472213304,,
+aasist,base,-1,chi2_regions,1.463520444782086e-10,,
+aasist,eeh_all,0,chi2_regions,0.00640923555950686,,
+aasist,eeh_all,1,chi2_regions,0.03120574663523633,,
+aasist,eeh_all,2,chi2_regions,0.0175488836448387,,
+aasist,eeh_base,0,chi2_regions,6.9354250843085e-06,,
+aasist,eeh_base,1,chi2_regions,2.5954431560129037e-06,,
+aasist,eeh_base,2,chi2_regions,0.04076676226030462,,
+aasist,original,-1,chi2_regions,,,
+mms300m,all,0,chi2_regions,1.8531239094291432e-20,,
+mms300m,all,1,chi2_regions,8.494213696831612e-21,,
+mms300m,all,2,chi2_regions,8.12735845521586e-22,,
+mms300m,all_block,0,chi2_regions,1.54658125619662e-123,,
+mms300m,all_block,1,chi2_regions,1.54658125619662e-123,,
+mms300m,all_block,2,chi2_regions,6.421627295767288e-123,,
+mms300m,base,-1,chi2_regions,2.077506860792095e-123,,
+mms300m,eeh_all,0,chi2_regions,1.452879162608274e-25,,
+mms300m,eeh_all,1,chi2_regions,2.0373920117826106e-38,,
+mms300m,eeh_all,2,chi2_regions,2.3829481773823524e-23,,
+mms300m,eeh_base,0,chi2_regions,8.346599874928298e-114,,
+mms300m,eeh_base,1,chi2_regions,1.1645721229506202e-110,,
+mms300m,eeh_base,2,chi2_regions,2.482625584549273e-118,,
+mms300m,original,-1,chi2_regions,6.915305508474577e-119,,
+xlsr1b,all,0,chi2_regions,9.945958843744156e-15,,
+xlsr1b,all,1,chi2_regions,1.305082582988157e-14,,
+xlsr1b,all,2,chi2_regions,9.407642709315497e-18,,
+xlsr1b,all_block,0,chi2_regions,6.794072818300055e-133,,
+xlsr1b,all_block,1,chi2_regions,8.185720983275727e-129,,
+xlsr1b,all_block,2,chi2_regions,2.229588360455139e-130,,
+xlsr1b,base,-1,chi2_regions,3.266285643896684e-125,,
+xlsr1b,eeh_all,0,chi2_regions,1.4177580226084973e-26,,
+xlsr1b,eeh_all,1,chi2_regions,1.452879162608274e-25,,
+xlsr1b,eeh_all,2,chi2_regions,6.3472553067916424e-24,,
+xlsr1b,eeh_base,0,chi2_regions,1.0943988764597997e-128,,
+xlsr1b,eeh_base,1,chi2_regions,4.675041443613068e-128,,
+xlsr1b,eeh_base,2,chi2_regions,4.518015737757009e-127,,
+xlsr1b,original,-1,chi2_regions,6.97434441500257e-128,,
+aasist,all vs base,0,mcnemar,9.555593577834375e-35,125.0,2.0
+aasist,all vs base,1,mcnemar,1.0517441830394712e-33,126.0,3.0
+aasist,all vs base,2,mcnemar,1.0517441830394712e-33,126.0,3.0
+aasist,eeh_all vs eeh_base,0,mcnemar,7.344694538407215e-65,263.0,10.0
+aasist,eeh_all vs eeh_base,1,mcnemar,5.15159471436294e-66,236.0,3.0
+aasist,eeh_all vs eeh_base,2,mcnemar,2.1803905931263096e-41,161.0,5.0
+aasist,all_block vs base,0,mcnemar,1.0925138536090406e-32,118.0,2.0
+aasist,all_block vs base,1,mcnemar,1.0925138536090406e-32,118.0,2.0
+aasist,all_block vs base,2,mcnemar,2.1489165207608205e-32,117.0,2.0
+mms300m,all vs base,0,mcnemar,2.5645629367748064e-61,209.0,1.0
+mms300m,all vs base,1,mcnemar,6.472178975509879e-62,211.0,1.0
+mms300m,all vs base,2,mcnemar,2.5645629367748064e-61,209.0,1.0
+mms300m,eeh_all vs eeh_base,0,mcnemar,2.967364920549937e-67,222.0,0.0
+mms300m,eeh_all vs eeh_base,1,mcnemar,1.9446922743316068e-62,206.0,0.0
+mms300m,eeh_all vs eeh_base,2,mcnemar,3.7092061506874214e-68,225.0,0.0
+mms300m,all_block vs base,0,mcnemar,1.1175870895385742e-07,28.0,1.0
+mms300m,all_block vs base,1,mcnemar,1.1175870895385742e-07,28.0,1.0
+mms300m,all_block vs base,2,mcnemar,7.450580596923828e-09,28.0,0.0
+xlsr1b,all vs base,0,mcnemar,2.897817305224548e-70,232.0,0.0
+xlsr1b,all vs base,1,mcnemar,3.622271631530685e-71,235.0,0.0
+xlsr1b,all vs base,2,mcnemar,1.8546030753437107e-68,226.0,0.0
+xlsr1b,eeh_all vs eeh_base,0,mcnemar,3.111507638930571e-61,202.0,0.0
+xlsr1b,eeh_all vs eeh_base,1,mcnemar,1.5557538194652854e-61,203.0,0.0
+xlsr1b,eeh_all vs eeh_base,2,mcnemar,2.4308653429145085e-63,209.0,0.0
+xlsr1b,all_block vs base,0,mcnemar,4.76837158203125e-07,22.0,0.0
+xlsr1b,all_block vs base,1,mcnemar,3.0517578125e-05,16.0,0.0
+xlsr1b,all_block vs base,2,mcnemar,3.0517578125e-05,16.0,0.0

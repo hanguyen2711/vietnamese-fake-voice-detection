@@ -1,0 +1,32 @@
+[
+ {
+  "detector": "aasist",
+  "device": "GPU",
+  "mode": "fp32",
+  "ms": 17.722055000035652,
+  "ms_min": 16.668277999997372,
+  "ms_max": 24.578878000056648,
+  "runs": 30,
+  "params_M": 0.297866,
+  "size_MB": 1.1362686157226562,
+  "real_time_factor": 0.004430513750008913,
+  "threads": 1,
+  "cores": 2,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz"
+ },
+ {
+  "detector": "aasist",
+  "device": "CPU",
+  "mode": "fp32",
+  "ms": 959.0884359998881,
+  "ms_min": 945.3790389998176,
+  "ms_max": 1306.844657000056,
+  "runs": 10,
+  "params_M": 0.297866,
+  "size_MB": 1.1362686157226562,
+  "real_time_factor": 0.23977210899997203,
+  "threads": 1,
+  "cores": 2,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz"
+ }
+]

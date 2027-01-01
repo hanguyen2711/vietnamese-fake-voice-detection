@@ -1,0 +1,32 @@
+[
+ {
+  "detector": "xlsr_1b",
+  "device": "GPU",
+  "mode": "fp32",
+  "ms": 150.49065599998812,
+  "ms_min": 148.5518279999951,
+  "ms_max": 152.84247900001446,
+  "runs": 30,
+  "gpu": "Tesla T4",
+  "params_M": 965.517314,
+  "real_time_factor": 0.03762266399999703,
+  "threads": 1,
+  "cores": 2,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz"
+ },
+ {
+  "detector": "xlsr_1b",
+  "device": "CPU",
+  "mode": "fp32",
+  "ms": 6250.040294500024,
+  "ms_min": 5462.901000999977,
+  "ms_max": 7490.143548999981,
+  "runs": 10,
+  "size_MB": 3683.1562576293945,
+  "params_M": 965.517314,
+  "real_time_factor": 1.562510073625006,
+  "threads": 1,
+  "cores": 2,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz"
+ }
+]

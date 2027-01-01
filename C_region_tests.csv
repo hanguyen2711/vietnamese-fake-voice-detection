@@ -1,0 +1,25 @@
+detector,head,threshold,p_chi2_regions
+aasist,original,EER point,1.3452153225761957e-13
+aasist,original,1% FA,
+aasist,transfer_free,EER point,4.4948486008120514e-08
+aasist,transfer_free,1% FA,0.018184554301675246
+aasist,transfer_all7,EER point,1.8148069322576814e-07
+aasist,transfer_all7,1% FA,1.463520444782086e-10
+aasist,proposed_eeh,EER point,1.8403537164104688e-08
+aasist,proposed_eeh,1% FA,4.236664871318497e-07
+mms300m,original,EER point,1.7195585601462737e-122
+mms300m,original,1% FA,6.915305508474577e-119
+mms300m,transfer_free,EER point,1.3524781862165954e-108
+mms300m,transfer_free,1% FA,1.7599239626011463e-105
+mms300m,transfer_all7,EER point,6.5699348007530884e-127
+mms300m,transfer_all7,1% FA,2.077506860792095e-123
+mms300m,proposed_eeh,EER point,6.213322345171113e-118
+mms300m,proposed_eeh,1% FA,8.346599874928298e-114
+xlsr1b,original,EER point,4.707042555564085e-115
+xlsr1b,original,1% FA,6.97434441500257e-128
+xlsr1b,transfer_free,EER point,1.0163233667368788e-127
+xlsr1b,transfer_free,1% FA,6.048709246172213e-127
+xlsr1b,transfer_all7,EER point,8.956406761094769e-130
+xlsr1b,transfer_all7,1% FA,3.266285643896684e-125
+xlsr1b,proposed_eeh,EER point,2.0981092797062875e-130
+xlsr1b,proposed_eeh,1% FA,1.0943988764597997e-128
